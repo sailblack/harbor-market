@@ -27,7 +27,7 @@ Two internal names are kept on purpose:
     hermes plugins enable harbor-market
     hermes gateway restart                  # the agent half loads on start
 
-Then open the Webapp or Desktop, go to Hermes Market, Installed, and switch on Harbor Market once (the screen half). Ask for example "Zeig mir Julians Harbor-Profil" with the Harbor MCP server connected. If you had the plugin under its old name, disable \`sailblack-genui\` first.
+Then open the Webapp or Desktop, go to Hermes Market, Installed, and switch on Harbor Market once (the screen half). Ask for example "Zeig mir Julians Harbor-Profil" with the Harbor MCP server connected. If you had the plugin under its old name, disable `sailblack-genui` first.
 
 Requires Hermes 0.22.5 or newer. No build step.
 
