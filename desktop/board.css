@@ -61,6 +61,7 @@
   overflow-x: hidden;
   padding: var(--sb-pad);
   scrollbar-gutter: stable;
+  padding-right: calc(var(--sb-pad) - 10px);
   outline: none;
 }
 .sb-scroll > * { flex-shrink: 0; min-width: 0; }
