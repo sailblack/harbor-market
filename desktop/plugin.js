@@ -39,6 +39,42 @@ function MaybeLink({ href, className, children }) {
     : h('div', { className }, children)
 }
 
+// Rows of cards (images, tiles, KPIs, profile stats). They never wrap: when there are more cards than fit
+// (3 for images and tiles, 4 for KPIs), the row scrolls sideways in place with snap per card and an edge fade.
+function Row({ cols, children }) {
+  const ref = useRef(null)
+  const [edge, setEdge] = useState('')
+  const n = Array.isArray(children) ? children.length : 1
+  useEffect(() => {
+    const el = ref.current
+    if (!el) return
+    const check = () => {
+      const left = el.scrollLeft > 2
+      const right = el.scrollWidth - el.scrollLeft - el.clientWidth > 2
+      setEdge(left && right ? ' sb-more-left sb-more-right' : left ? ' sb-more-left' : right ? ' sb-more-right' : '')
+    }
+    // A mostly vertical wheel scrolls the board, not the row, so the board never gets stuck over a row.
+    const wheel = e => {
+      if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return
+      if (e.shiftKey) return
+      const board = el.closest('.sb-scroll')
+      if (!board) return
+      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
+      board.scrollTop += dy
+      e.preventDefault()
+    }
+    check()
+    el.addEventListener('scroll', check, { passive: true })
+    el.addEventListener('wheel', wheel, { passive: false })
+    const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(check) : null
+    if (ro) ro.observe(el)
+    el.querySelectorAll('img').forEach(img => img.addEventListener('load', check))
+    return () => { el.removeEventListener('scroll', check); el.removeEventListener('wheel', wheel); ro && ro.disconnect() }
+  }, [n])
+  return h('div', { className: 'sb-row-wrap' + edge },
+    h('div', { ref, className: 'sb-row sb-row-' + cols, tabIndex: 0 }, children))
+}
+
 function Profile({ b }) {
   const initials = (b.name || '?').split(/\s+/).map(w => w[0]).slice(0, 2).join('')
   return h(Block, { kind: 'profile', title: b.title },
@@ -53,7 +89,7 @@ function Profile({ b }) {
           b.location ? h('div', { className: 'sb-chips' }, h('span', { className: 'sb-chip' }, b.location)) : null)),
       b.bio ? h('p', { className: 'sb-profile-bio' }, b.bio) : null),
     b.stats && b.stats.length
-      ? h('div', { className: 'sb-grid-4' }, b.stats.map((s, i) =>
+      ? h(Row, { cols: 4 }, b.stats.map((s, i) =>
           h('div', { key: i, className: 'sb-card sb-metric' },
             h('div', { className: 'sb-metric-label' }, s.label),
             h('div', { className: 'sb-metric-value' }, s.value))))
@@ -62,7 +98,7 @@ function Profile({ b }) {
 
 function Kpis({ b }) {
   return h(Block, { kind: 'kpis', title: b.title },
-    h('div', { className: 'sb-grid-4' }, b.items.map((it, i) =>
+    h(Row, { cols: 4 }, b.items.map((it, i) =>
       h('div', { key: i, className: 'sb-card sb-metric' },
         h('div', { className: 'sb-metric-label' }, it.label),
         h('div', { className: 'sb-metric-value' + (/^[\s\d.,%€$+\-:/]*\d[\s\d.,%€$+\-:/a-zA-Z]{0,8}$/.test(String(it.value)) ? '' : ' sb-metric-word') }, it.value),
@@ -82,7 +118,7 @@ function List({ b }) {
 
 function Images({ b }) {
   return h(Block, { kind: 'images', title: b.title },
-    h('div', { className: 'sb-grid-3' }, b.items.map((it, i) =>
+    h(Row, { cols: 3 }, b.items.map((it, i) =>
       h('figure', { key: i, className: 'sb-card sb-flush sb-image' },
         h(Img, { src: it.url, className: 'sb-photo', alt: it.caption }),
         it.caption ? h('figcaption', null, it.caption) : null))))
@@ -91,7 +127,7 @@ function Images({ b }) {
 function Tiles({ b }) {
   const anyImage = b.items.some(it => it.image)
   return h(Block, { kind: 'tiles', title: b.title },
-    h('div', { className: 'sb-grid-3' }, b.items.map((it, i) =>
+    h(Row, { cols: 3 }, b.items.map((it, i) =>
       h(MaybeLink, { key: i, href: it.link, className: 'sb-card sb-flush sb-tile' },
         it.image ? h(Img, { src: it.image, className: 'sb-photo', alt: it.title }) : (anyImage ? h('div', { className: 'sb-photo sb-img-missing' }) : null),
         h('div', { className: 'sb-tile-body' },

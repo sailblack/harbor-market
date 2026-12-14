@@ -179,3 +179,49 @@ a.sb-tile:hover { border-color: color-mix(in srgb, var(--sb-accent) 45%, transpa
 
 /* Words instead of numbers (for example nicht verfuegbar) stay on one calm line. */
 .sb-metric-value.sb-metric-word { font-size: 14px; font-weight: 600; line-height: 20px; }
+
+/* Card rows: one line, sideways scroll in place, snap per card, edge fade as the hint.
+   --sb-cols is how many cards are visible: 3 for images and tiles, 4 for KPIs, fewer on narrow boards. */
+.sb-row-wrap { position: relative; min-width: 0; }
+.sb-row {
+  --sb-cols: 3;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - (var(--sb-cols) - 1) * var(--sb-gap)) / var(--sb-cols));
+  gap: var(--sb-gap);
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x proximity;
+  scroll-padding-inline: 0;
+  overscroll-behavior-x: contain;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 6px;
+  scrollbar-width: thin;
+  scrollbar-color: color-mix(in srgb, var(--sb-ink) 22%, transparent) transparent;
+  outline: none;
+}
+.sb-row-4 { --sb-cols: 4; }
+.sb-row > * { scroll-snap-align: start; min-width: 0; }
+.sb-row::-webkit-scrollbar { height: 8px; }
+.sb-row::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--sb-ink) 22%, transparent); border-radius: 999px; }
+.sb-row::-webkit-scrollbar-track { background: transparent; }
+.sb-row-wrap::before, .sb-row-wrap::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 8px;
+  width: 40px;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+  z-index: 1;
+}
+.sb-row-wrap::after { right: 0; background: linear-gradient(to right, transparent, var(--sb-canvas)); }
+.sb-row-wrap::before { left: 0; background: linear-gradient(to left, transparent, var(--sb-canvas)); }
+.sb-row-wrap.sb-more-right::after, .sb-row-wrap.sb-more-left::before { opacity: 1; }
+@container (max-width: 560px) {
+  .sb-row, .sb-row-4 { --sb-cols: 2; }
+}
+@container (max-width: 360px) {
+  .sb-row-3 { --sb-cols: 1; }
+}
