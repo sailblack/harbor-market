@@ -113,8 +113,18 @@ def _s(v, n=300):
         v = str(v)
     if not isinstance(v, str):
         return None
-    v = v.strip()
+    v = _house_style(v.strip())
     return v[:n] if v else None
+
+
+def _house_style(v: str) -> str:
+    """sail.black copy rules on board text: no semicolons, no spaced dashes, no exclamation marks."""
+    if v.startswith(("http://", "https://")):
+        return v
+    for dash in (" — ", " – ", " - "):
+        v = v.replace(dash, ", ")
+    v = v.replace("—", ", ").replace("; ", ". ").replace(";", ",").replace("!", ".")
+    return v.replace(", ,", ",").replace(".,", ".")
 
 
 def _num(v):
