@@ -1,0 +1,19 @@
+manifest_version: 2
+name: sailblack-genui
+version: "0.1.0"
+description: >-
+  Clean, aligned boards drawn inside Hermes Desktop and Webapp replies. The model calls sb_board with
+  profile cards, KPI cards, lists, image galleries, listing tiles, tables and bar charts. Built by sail.black
+  for Harbor demos.
+author: Julian M. Kleber
+license: MIT
+tags: [desktop, generative-ui, harbor]
+requires_hermes: ">=0.22.5"
+provides_tools: [sb_board]
+provides_hooks: []
+config_schema:
+  image_hosts:
+    type: string
+    default: "harbor.sail.black,upload.wikimedia.org"
+    label: Image hosts
+    description: Comma separated hosts whose https image URLs a board may show.
