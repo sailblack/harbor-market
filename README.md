@@ -34,3 +34,8 @@ Requires Hermes 0.22.5 or newer. No build step.
 ## Harbor tools
 
 The Harbor MCP server publishes real input schemas for its tools (seller_sub, listing_id, query and so on), so the plugin prompt does not need to spell them out.
+
+## Scrolling rows and phones
+
+- Images, tiles, KPI cards and profile stats sit in one row. When there are more cards than fit (3 for images and tiles, 4 for KPIs), the row scrolls sideways in place with snap per card, a thin scrollbar and an edge fade. A vertical wheel over a row still scrolls the board.
+- On phones (board up to 440px wide) image and tile rows show one card plus a peek of the next, KPI rows show two, the profile header stacks the avatar above the name, list values move under the text, and tables scroll sideways inside their card.
