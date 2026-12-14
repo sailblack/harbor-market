@@ -17,12 +17,19 @@ Two internal names are kept on purpose:
 - The tool name `sb_board` and the transcript marker `::sbui{id="..."}`. Existing chats contain `::sbui` lines, and a renamed marker would stop rendering them. Models also already call `sb_board`. Neither name is shown to users.
 - Boards stored under `plugin-data/sailblack-genui/boards` are copied to `plugin-data/harbor-market/boards` on first use and the old folder is still read as a fallback, so old boards keep rendering.
 
-## Install into a Hermes home
+## Quickstart
 
-    cp -r . $HERMES_HOME/plugins/harbor-market
-    HERMES_HOME=... hermes plugins enable harbor-market
+    git clone https://github.com/sailblack/harbor-market.git
+    cd harbor-market
+    export HERMES_HOME=~/.hermes            # or the Hermes home you want to use
+    mkdir -p "$HERMES_HOME/plugins"
+    cp -r . "$HERMES_HOME/plugins/harbor-market"
+    hermes plugins enable harbor-market
+    hermes gateway restart                  # the agent half loads on start
 
-Then switch on the desktop half once in the Webapp under Capabilities, Plugins. If you had the plugin under its old name, disable `sailblack-genui` first.
+Then open the Webapp or Desktop, go to Hermes Market, Installed, and switch on Harbor Market once (the screen half). Ask for example "Zeig mir Julians Harbor-Profil" with the Harbor MCP server connected. If you had the plugin under its old name, disable \`sailblack-genui\` first.
+
+Requires Hermes 0.22.5 or newer. No build step.
 
 ## Harbor tools
 
