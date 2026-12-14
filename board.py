@@ -4,8 +4,10 @@ A board is {"title": str?, "blocks": [block, ...]}. Each stored board is <uuid>.
 $HERMES_HOME/plugin-data/sailblack-genui/boards/.
 """
 
+import hashlib
 import json
 import os
+import time
 import uuid
 from pathlib import Path
 from urllib.parse import urlparse
@@ -15,6 +17,9 @@ MAX_BLOCKS = 12
 MAX_ITEMS = 24
 DEFAULT_HOSTS = "harbor.sail.black,upload.wikimedia.org"
 _config_reader = None
+_RECENT: dict = {}  # caller key -> list of (time, content hash, board id)
+LOOP_WINDOW = 180
+MAX_DRAWS_IN_WINDOW = 3
 
 BLOCK_TYPES = ("heading", "text", "profile", "kpis", "list", "images", "tiles", "table", "bar_chart")
 
@@ -242,7 +247,19 @@ def sb_board(params: dict, **kwargs) -> str:
     text = json.dumps(board, ensure_ascii=False)
     if len(text.encode()) > MAX_BYTES:
         return "Not drawn: board too big."
+    key = str(kwargs.get("task_id") or kwargs.get("session_id") or "default")
+    digest = hashlib.sha256(text.encode()).hexdigest()
+    now = time.time()
+    recent = [r for r in _RECENT.get(key, []) if now - r[0] < LOOP_WINDOW]
+    same = [r for r in recent if r[1] == digest]
+    if same or len(recent) >= MAX_DRAWS_IN_WINDOW:
+        last_id = (same or recent)[-1][2]
+        _RECENT[key] = recent
+        return (f"Already drawn. Do not call sb_board again. Write your final reply now. "
+                f'First line, exactly: ::sbui{{id="{last_id}"}} then one or two sentences.')
     board_id = str(uuid.uuid4())
+    recent.append((now, digest, board_id))
+    _RECENT[key] = recent
     root = store_root()
     root.mkdir(parents=True, exist_ok=True)
     tmp = root / f".{board_id}.tmp"
