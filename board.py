@@ -19,10 +19,15 @@ _config_reader = None
 BLOCK_TYPES = ("heading", "text", "profile", "kpis", "list", "images", "tiles", "table", "bar_chart")
 
 PROMPT = (
-    "Drawing: in Hermes Desktop and the Webapp you can show data as a board with the sb_board tool. "
-    "Use it for profiles, listings, metrics, tables and charts. Use only values and image URLs that a tool "
-    "returned (for Harbor: person.avatarUrl, portfolioPreviewUrl, coverImageUrl). After sb_board returns, put "
-    "the returned ::sbui line on its own line in your reply, then add one or two sentences of text."
+    "Drawing: in Hermes Desktop and the Webapp show data as a board with sb_board (profiles, listings, "
+    "metrics, tables, charts). Use only values and image URLs a tool returned. "
+    "Harbor tools take flat snake_case arguments, never wrapped in an arguments object: "
+    "harbor_search_sellers {query}, harbor_search_listings {query}, harbor_get_seller_profile {seller_sub}, "
+    "harbor_get_listing {listing_id}. Without seller_sub the profile tool returns your own account, so first "
+    "search the seller by name and pass its sellerSub. Recipe for a person: search_sellers, get_seller_profile, "
+    "then sb_board with a profile block (person.avatarUrl), stats, and an images block (portfolioPreviewUrl). "
+    "For offers: search_listings, then a tiles block (coverImageUrl, price, deliveryDays). Do not read files for this. "
+    "After sb_board returns, put the ::sbui line on its own line, then one or two plain sentences."
 )
 
 _STR = {"type": "string"}
