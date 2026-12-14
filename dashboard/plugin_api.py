@@ -1,4 +1,4 @@
-"""Backend for the desktop half: GET /api/plugins/sailblack-genui/boards/<id> and /style."""
+"""Backend for the desktop half: GET /api/plugins/harbor-market/boards/<id> and /style."""
 
 import importlib.util
 from pathlib import Path
@@ -7,7 +7,7 @@ from fastapi import APIRouter
 from fastapi.responses import JSONResponse
 
 ROOT = Path(__file__).resolve().parent.parent
-_spec = importlib.util.spec_from_file_location("sailblack_genui_board", ROOT / "board.py")
+_spec = importlib.util.spec_from_file_location("harbor_market_board", ROOT / "board.py")
 board = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(board)
 

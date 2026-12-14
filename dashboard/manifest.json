@@ -1,6 +1,6 @@
 {
-  "name": "sailblack-genui",
-  "label": "sail.black GenUI",
+  "name": "harbor-market",
+  "label": "Harbor Market",
   "version": "0.1.0",
   "api": "plugin_api.py"
 }

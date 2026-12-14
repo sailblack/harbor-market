@@ -1,7 +1,8 @@
 """Validate and store sb_board boards. No package imports, so dashboard/plugin_api.py can load it by path.
 
 A board is {"title": str?, "blocks": [block, ...]}. Each stored board is <uuid>.json under
-$HERMES_HOME/plugin-data/sailblack-genui/boards/.
+$HERMES_HOME/plugin-data/harbor-market/boards/. Boards stored by the earlier
+name (plugin-data/sailblack-genui/boards) are copied over on first use and still read as a fallback.
 """
 
 import hashlib
@@ -99,13 +100,31 @@ def image_hosts() -> set[str]:
     return {h.strip().lower() for h in raw.split(",") if h.strip()}
 
 
-def store_root() -> Path:
+def _data_dir() -> Path:
     try:
         from hermes_constants import get_hermes_home  # inside Hermes
         home = Path(get_hermes_home())
     except Exception:
         home = Path(os.environ.get("HERMES_HOME", Path.home() / ".hermes"))
-    return home / "plugin-data" / "sailblack-genui" / "boards"
+    return home / "plugin-data"
+
+
+def _legacy_root() -> Path:
+    return _data_dir() / "sailblack-genui" / "boards"
+
+
+def store_root() -> Path:
+    """Board store. Copies boards of the earlier plugin name once, so old ::sbui ids keep working."""
+    root = _data_dir() / "harbor-market" / "boards"
+    legacy = _legacy_root()
+    if not root.exists() and legacy.is_dir():
+        root.mkdir(parents=True, exist_ok=True)
+        for f in legacy.glob("*.json"):
+            try:
+                (root / f.name).write_bytes(f.read_bytes())
+            except OSError:
+                pass
+    return root
 
 
 def _s(v, n=300):
@@ -286,6 +305,8 @@ def load(board_id: str):
     except ValueError:
         return None
     path = store_root() / f"{board_id}.json"
+    if not path.is_file():
+        path = _legacy_root() / f"{board_id}.json"
     if not path.is_file():
         return None
     return json.loads(path.read_text(encoding="utf-8"))

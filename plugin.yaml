@@ -1,10 +1,11 @@
 manifest_version: 2
-name: sailblack-genui
+name: harbor-market
+label: Harbor Market
 version: "0.1.0"
 description: >-
   Clean, aligned boards drawn inside Hermes Desktop and Webapp replies. The model calls sb_board with
-  profile cards, KPI cards, lists, image galleries, listing tiles, tables and bar charts. Built by sail.black
-  for Harbor demos.
+  profile cards, KPI cards, lists, image galleries, listing tiles, tables and bar charts. Harbor Market is the
+  board plugin for Harbor.
 author: Julian M. Kleber
 license: MIT
 tags: [desktop, generative-ui, harbor]

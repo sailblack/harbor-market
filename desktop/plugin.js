@@ -1,4 +1,4 @@
-// sail.black GenUI: the desktop half. Draws ::sbui{id="..."} boards stored by the sb_board tool.
+// Harbor Market: the desktop half. Draws ::sbui{id="..."} boards stored by the sb_board tool.
 // Plain ESM, no build step. Styles live in board.css and are served by dashboard/plugin_api.py.
 //
 // Layout model: a board is one framed canvas. Every block is a section with an optional title ABOVE its
@@ -8,8 +8,8 @@ import { TRANSCRIPT_DIRECTIVE_AREA } from '@hermes/plugin-sdk'
 import { useEffect, useRef, useState } from 'react'
 import { jsx, jsxs } from 'react/jsx-runtime'
 
-const ID = 'sailblack-genui'
-const STYLE_ID = 'sailblack-genui-css'
+const ID = 'harbor-market'
+const STYLE_ID = 'harbor-market-css'
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i
 
 const h = (tag, props, ...children) => {

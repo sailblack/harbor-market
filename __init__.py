@@ -1,8 +1,8 @@
-"""sailblack-genui: the agent half. Registers sb_board and a short prompt section."""
+"""Harbor Market: the agent half. Registers sb_board and a short prompt section."""
 
 from . import board
 
-NAME = "sailblack-genui"
+NAME = "harbor-market"
 
 
 def _prompt_section(session: dict) -> str:
@@ -13,5 +13,5 @@ def register(ctx):
     get_config = getattr(ctx, "get_config", None)
     if callable(get_config):
         board.set_config_reader(get_config)
-    ctx.register_tool(name="sb_board", toolset="sailblack_genui", schema=board.SCHEMA, handler=board.sb_board)
+    ctx.register_tool(name="sb_board", toolset="harbor_market", schema=board.SCHEMA, handler=board.sb_board)
     ctx.register_system_prompt_section(NAME, _prompt_section, max_chars=1000)
