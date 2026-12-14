@@ -65,7 +65,7 @@ function Kpis({ b }) {
     h('div', { className: 'sb-grid-4' }, b.items.map((it, i) =>
       h('div', { key: i, className: 'sb-card sb-metric' },
         h('div', { className: 'sb-metric-label' }, it.label),
-        h('div', { className: 'sb-metric-value' }, it.value),
+        h('div', { className: 'sb-metric-value' + (/^[\s\d.,%€$+\-:/]*\d[\s\d.,%€$+\-:/a-zA-Z]{0,8}$/.test(String(it.value)) ? '' : ' sb-metric-word') }, it.value),
         it.hint ? h('div', { className: 'sb-metric-hint' }, it.hint) : null))))
 }
 

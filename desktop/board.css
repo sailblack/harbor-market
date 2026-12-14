@@ -46,7 +46,7 @@
 .sb-board * { box-sizing: border-box; }
 .sb-board img { display: block; margin: 0; max-width: 100%; }
 /* Hermes styles message content (margins on p, h3, table, figure, underlined links). Reset inside a board. */
-.sb-board :is(p, h3, h4, table, figure, ul, ol) { margin: 0; }
+.sb-board :is(p, h1, h2, h3, h4, table, figure, ul, ol) { margin: 0 !important; padding: 0 !important; }
 .sb-board a, .sb-board a * { text-decoration: none !important; border-bottom: 0; box-shadow: none; background-image: none; color: inherit; }
 .sb-board a.sb-link { color: var(--sb-accent); }
 .sb-board a.sb-link:hover { text-decoration: underline !important; }
@@ -92,7 +92,7 @@
 .sb-board-title { font-size: 16px; font-weight: 700; letter-spacing: -0.01em; line-height: 22px; }
 .sb-block { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .sb-block-title { font-size: 12px; font-weight: 600; letter-spacing: 0.02em; color: var(--sb-muted); line-height: 16px; }
-.sb-heading { font-size: 15px; font-weight: 700; }
+.sb-heading { font-size: 15px !important; font-weight: 700; line-height: 20px !important; }
 .sb-text { color: var(--sb-ink); }
 
 /* Cards: one look everywhere */
@@ -175,3 +175,6 @@ a.sb-tile:hover { border-color: color-mix(in srgb, var(--sb-accent) 45%, transpa
 .sb-img-missing { background: var(--sb-well); }
 .sb-board-state { padding: 0; }
 .sb-state { padding: 12px var(--sb-pad); color: var(--sb-muted); font-size: 13px; }
+
+/* Words instead of numbers (for example nicht verfuegbar) stay on one calm line. */
+.sb-metric-value.sb-metric-word { font-size: 14px; font-weight: 600; line-height: 20px; }

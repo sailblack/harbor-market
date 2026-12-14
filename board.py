@@ -32,7 +32,7 @@ PROMPT = (
     "search the seller by name and pass its sellerSub. Recipe for a person: search_sellers, get_seller_profile, "
     "then sb_board with a profile block (person.avatarUrl), stats, and an images block (portfolioPreviewUrl). "
     "For offers: search_listings, then a tiles block (coverImageUrl, price, deliveryDays). Do not read files for this. "
-    "After sb_board returns, put the ::sbui line on its own line, then one or two plain sentences."
+    "After sb_board returns, put the ::sbui line on its own line, then one or two plain sentences without semicolons or dashes."
 )
 
 _STR = {"type": "string"}

@@ -14,4 +14,4 @@ def register(ctx):
     if callable(get_config):
         board.set_config_reader(get_config)
     ctx.register_tool(name="sb_board", toolset="sailblack_genui", schema=board.SCHEMA, handler=board.sb_board)
-    ctx.register_system_prompt_section(NAME, _prompt_section, max_chars=900)
+    ctx.register_system_prompt_section(NAME, _prompt_section, max_chars=1000)
