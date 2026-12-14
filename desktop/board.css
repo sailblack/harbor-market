@@ -39,7 +39,7 @@
 /* Hermes styles message content (margins on p, h3, table, figure; underlined links). Reset them inside a board
    so only the board's own spacing applies. */
 .sb-board :is(p, h3, h4, table, figure, ul, ol) { margin: 0; }
-.sb-board a, .sb-board a * { text-decoration: none; }
+.sb-board a, .sb-board a * { text-decoration: none !important; border-bottom: 0; box-shadow: none; background-image: none; }
 .sb-board a.sb-link:hover { text-decoration: underline; }
 .sb-board table { border-spacing: 0; }
 
