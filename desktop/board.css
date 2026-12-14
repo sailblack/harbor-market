@@ -154,8 +154,9 @@ a.sb-tile:hover { border-color: color-mix(in srgb, var(--sb-accent) 45%, transpa
 .sb-tile-body { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; }
 .sb-tile-title { font-weight: 700; overflow-wrap: anywhere; line-height: 20px; }
 .sb-tile-subtitle { font-size: 13px; color: var(--sb-muted); }
-.sb-tile-foot { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 6px; }
-.sb-price { font-weight: 700; font-variant-numeric: tabular-nums; }
+.sb-tile-foot { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px 8px; margin-top: 6px; }
+.sb-tile-foot .sb-chip { white-space: normal; max-width: 100%; }
+.sb-price { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 /* Table */
 .sb-table-scroll { overflow: auto; max-height: 420px; }

@@ -89,10 +89,11 @@ function Images({ b }) {
 }
 
 function Tiles({ b }) {
+  const anyImage = b.items.some(it => it.image)
   return h(Block, { kind: 'tiles', title: b.title },
     h('div', { className: 'sb-grid-3' }, b.items.map((it, i) =>
       h(MaybeLink, { key: i, href: it.link, className: 'sb-card sb-flush sb-tile' },
-        it.image ? h(Img, { src: it.image, className: 'sb-photo', alt: it.title }) : h('div', { className: 'sb-photo sb-img-missing' }),
+        it.image ? h(Img, { src: it.image, className: 'sb-photo', alt: it.title }) : (anyImage ? h('div', { className: 'sb-photo sb-img-missing' }) : null),
         h('div', { className: 'sb-tile-body' },
           h('div', { className: 'sb-tile-title' }, it.title),
           it.subtitle ? h('div', { className: 'sb-tile-subtitle' }, it.subtitle) : null,
