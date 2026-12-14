@@ -209,7 +209,17 @@ def clean_block(block, i, problems, hosts):
     return out
 
 
+def _debug(params) -> None:
+    if os.environ.get("SB_GENUI_DEBUG") or (store_root().parent / "debug").exists():
+        try:
+            with open(store_root().parent / "debug.log", "a", encoding="utf-8") as f:
+                f.write(json.dumps(params, ensure_ascii=False)[:4000] + "\n")
+        except Exception:
+            pass
+
+
 def sb_board(params: dict, **kwargs) -> str:
+    _debug(params)
     blocks = params.get("blocks")
     if isinstance(blocks, str):
         try:
