@@ -25,7 +25,18 @@ PROMPT = (
     "the returned ::sbui line on its own line in your reply, then add one or two sentences of text."
 )
 
-_ITEM = {"type": "object"}
+_STR = {"type": "string"}
+_VAL = {"type": ["string", "number"]}
+_ITEM_PROPS = {k: _STR for k in ("label", "hint", "title", "subtitle", "image", "url", "caption", "price", "meta", "link")}
+_ITEM_PROPS["value"] = _VAL
+_BLOCK_PROPS = {
+    "type": {"type": "string", "enum": list(BLOCK_TYPES)},
+    **{k: _STR for k in ("title", "text", "name", "headline", "location", "avatar", "bio", "link", "unit")},
+    "stats": {"type": "array", "items": {"type": "object", "properties": {"label": _STR, "value": _VAL}}},
+    "items": {"type": "array", "items": {"type": "object", "properties": _ITEM_PROPS}},
+    "columns": {"type": "array", "items": _STR},
+    "rows": {"type": "array", "items": {"type": "array", "items": _VAL}},
+}
 SCHEMA = {
     "name": "sb_board",
     "description": (
@@ -53,7 +64,7 @@ SCHEMA = {
                 "description": "The blocks, top to bottom.",
                 "items": {
                     "type": "object",
-                    "properties": {"type": {"type": "string", "enum": list(BLOCK_TYPES)}},
+                    "properties": _BLOCK_PROPS,
                     "required": ["type"],
                 },
             },
