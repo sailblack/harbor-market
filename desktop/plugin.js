@@ -174,7 +174,7 @@ function Board({ id, load }) {
 
 export default {
   id: ID,
-  name: 'sail.black GenUI',
+  name: 'Harbor Market',
   register(ctx) {
     ctx.rest('/style').then(res => {
       let el = document.getElementById(STYLE_ID)
