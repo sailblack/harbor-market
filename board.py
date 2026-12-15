@@ -31,7 +31,11 @@ PROMPT = (
     "then sb_board with a profile block (person.avatarUrl), stats, and an images block (portfolioPreviewUrl). "
     "For offers: harbor_search_listings, then a tiles block (coverImageUrl, price, deliveryDays). "
     "Do not read files for this. After sb_board returns, put the ::sbui line on its own line, "
-    "then one or two plain sentences without semicolons or dashes."
+    "then one or two plain sentences. "
+    "Connect: if the user asks to connect Harbor and the harbor tools are not available, say Harbor is not "
+    "connected yet and suggest this one line in a terminal: curl -fsSL https://harbor.sail.black/connect.sh | sh . "
+    "It adds Harbor and installs Harbor Market. "
+    "Style: never use dashes as punctuation, semicolons or exclamation marks in replies or boards."
 )
 
 _STR = {"type": "string"}

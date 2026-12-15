@@ -17,7 +17,17 @@ Two internal names are kept on purpose:
 - The tool name `sb_board` and the transcript marker `::sbui{id="..."}`. Existing chats contain `::sbui` lines, and a renamed marker would stop rendering them. Models also already call `sb_board`. Neither name is shown to users.
 - Boards stored under `plugin-data/sailblack-genui/boards` are copied to `plugin-data/harbor-market/boards` on first use and the old folder is still read as a fallback, so old boards keep rendering.
 
-## Quickstart
+## Connect (recommended)
+
+One line in a terminal adds the Harbor MCP server to Hermes and installs and enables Harbor Market, including the screen half:
+
+    curl -fsSL https://harbor.sail.black/connect.sh | sh
+
+The script is `connect/connect.sh` in this repo. Harbor serves it and the plugin bundle, because this repo is private. It is safe to run again. It uses `HERMES_HOME` when set, otherwise the Hermes default home. With `HARBOR_MCP_TOKEN` set it stores that Harbor API key instead of starting the browser sign-in. Without a terminal it prints `hermes mcp login harbor` for the sign-in. Restart Hermes afterwards (`hermes gateway restart`) and reload the app.
+
+The screen half is placed in `<home>/desktop-plugins/harbor-market/` as a standalone desktop plugin, because Hermes switches a package's own desktop half off until someone turns it on in Hermes Market. The standalone copy carries one extra comment line so Hermes does not adopt it back as the package half. Run the line again to update the screen half.
+
+## Manual install
 
     git clone https://github.com/sailblack/harbor-market.git
     cd harbor-market
