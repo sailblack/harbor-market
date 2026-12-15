@@ -183,7 +183,7 @@ a.sb-tile:hover { border-color: color-mix(in srgb, var(--sb-accent) 45%, transpa
 
 /* Card rows: one line, sideways scroll in place, snap per card, edge fade as the hint.
    --sb-cols is how many cards are visible: 3 for images and tiles, 4 for KPIs, fewer on narrow boards. */
-.sb-row-wrap { position: relative; min-width: 0; }
+.sb-row-wrap { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
 .sb-row {
   --sb-cols: 3;
   display: grid;
@@ -241,4 +241,62 @@ a.sb-list-row, a.sb-tile, .sb-profile-name a { min-height: 44px; }
 .sb-scroll { overscroll-behavior-y: auto; -webkit-overflow-scrolling: touch; }
 @media (hover: none) {
   a.sb-tile, a.sb-list-row { -webkit-tap-highlight-color: color-mix(in srgb, var(--sb-accent) 18%, transparent); }
+}
+
+/* Obvious scrolling: peek of the next card, counter next to the title, arrows at the edges, dots on phones. */
+.sb-block { position: relative; }
+.sb-row-wrap.sb-row-overflow .sb-row { scrollbar-width: auto; }
+.sb-row-wrap.sb-row-overflow .sb-row-3 { --sb-cols: 2.6; }
+.sb-row-wrap.sb-row-overflow .sb-row-4 { --sb-cols: 3.5; }
+.sb-row { scroll-snap-type: x mandatory; }
+.sb-row::-webkit-scrollbar { height: 10px; }
+.sb-row::-webkit-scrollbar-thumb { background: color-mix(in srgb, var(--sb-ink) 38%, transparent); border-radius: 999px; border: 2px solid var(--sb-canvas); }
+.sb-row::-webkit-scrollbar-track { background: color-mix(in srgb, var(--sb-ink) 7%, transparent); border-radius: 999px; }
+.sb-row-stage { position: relative; min-width: 0; }
+.sb-row-count {
+  align-self: flex-end;
+  margin-bottom: -4px;
+  margin-right: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  line-height: 16px;
+  color: var(--sb-muted);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.sb-row-wrap::before, .sb-row-wrap::after { width: 64px; bottom: 12px; }
+.sb-row-wrap::after { background: linear-gradient(to right, transparent, color-mix(in srgb, var(--sb-canvas) 92%, transparent)); }
+.sb-row-wrap::before { background: linear-gradient(to left, transparent, color-mix(in srgb, var(--sb-canvas) 92%, transparent)); }
+.sb-arrow {
+  position: absolute;
+  top: calc(50% - 6px);
+  transform: translateY(-50%);
+  z-index: 2;
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border-radius: 50%;
+  border: 1px solid var(--sb-line);
+  background: var(--sb-card);
+  color: var(--sb-ink);
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--sb-ink) 18%, transparent);
+  cursor: pointer;
+}
+.sb-arrow-prev { left: -6px; }
+.sb-arrow-next { right: -6px; }
+.sb-arrow:hover { border-color: color-mix(in srgb, var(--sb-accent) 50%, transparent); }
+.sb-arrow:focus-visible { outline: 2px solid var(--sb-accent); outline-offset: 2px; }
+.sb-row-wrap:not(.sb-more-left) .sb-arrow-prev, .sb-row-wrap:not(.sb-more-right) .sb-arrow-next { display: none; }
+.sb-dots { display: none; justify-content: center; gap: 6px; padding-top: 2px; }
+.sb-dot { width: 6px; height: 6px; border-radius: 999px; background: color-mix(in srgb, var(--sb-ink) 22%, transparent); transition: width 0.2s; }
+.sb-dot-on { width: 16px; background: var(--sb-ink); }
+@container (max-width: 440px) {
+  .sb-row-wrap.sb-row-overflow .sb-row-3 { --sb-cols: 1.2; }
+  .sb-row-wrap.sb-row-overflow .sb-row-4 { --sb-cols: 2.2; }
+  .sb-row-wrap.sb-row-overflow .sb-dots { display: flex; }
+  .sb-arrow { width: 44px; height: 44px; }
+  .sb-arrow-prev { left: -4px; }
+  .sb-arrow-next { right: -4px; }
 }

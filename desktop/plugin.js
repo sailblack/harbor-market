@@ -43,36 +43,74 @@ function MaybeLink({ href, className, children }) {
 // (3 for images and tiles, 4 for KPIs), the row scrolls sideways in place with snap per card and an edge fade.
 function Row({ cols, children }) {
   const ref = useRef(null)
+  const wrap = useRef(null)
   const [edge, setEdge] = useState('')
-  const n = Array.isArray(children) ? children.length : 1
+  const [pos, setPos] = useState({ first: 1, last: 1, over: false })
+  const items = Array.isArray(children) ? children : [children]
+  const n = items.length
+  const step = () => {
+    const el = (wrap.current ? wrap.current.querySelector('.sb-row') : ref.current)
+    const c = el && el.children[0]
+    return c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(el).columnGap) || 0) : 200
+  }
+  const go = dir => { const el = (wrap.current ? wrap.current.querySelector('.sb-row') : ref.current); if (el) el.scrollBy({ left: dir * step(), behavior: 'smooth' }) }
   useEffect(() => {
-    const el = ref.current
-    if (!el) return
+    const wrapEl = wrap.current
+    if (!wrapEl) return
+    const row = () => wrapEl.querySelector('.sb-row')
     const check = () => {
+      const el = row()
+      if (!el) return
+      const over = el.scrollWidth - el.clientWidth > 2
       const left = el.scrollLeft > 2
       const right = el.scrollWidth - el.scrollLeft - el.clientWidth > 2
       setEdge(left && right ? ' sb-more-left sb-more-right' : left ? ' sb-more-left' : right ? ' sb-more-right' : '')
+      const c = el.children[0]
+      const st = c ? c.getBoundingClientRect().width + (parseFloat(getComputedStyle(el).columnGap) || 0) : 200
+      const first = Math.min(n, Math.round(el.scrollLeft / st) + 1)
+      const visible = Math.max(1, Math.round((el.clientWidth + (parseFloat(getComputedStyle(el).columnGap) || 0)) / st))
+      const last = right ? Math.min(n, first + visible - 1) : n
+      setPos(p => (p.first === first && p.last === last && p.over === over) ? p : { first, last, over })
     }
     // A mostly vertical wheel scrolls the board, not the row, so the board never gets stuck over a row.
+    // Shift plus wheel and a sideways trackpad swipe scroll the row.
     const wheel = e => {
+      const el = row()
+      if (!el) return
+      if (e.shiftKey && Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+        el.scrollLeft += e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
+        e.preventDefault()
+        return
+      }
       if (Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return
-      if (e.shiftKey) return
       const board = el.closest('.sb-scroll')
       if (!board) return
-      const dy = e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
-      board.scrollTop += dy
+      board.scrollTop += e.deltaMode === 1 ? e.deltaY * 16 : e.deltaY
       e.preventDefault()
     }
+    const key = e => { if (e.key === 'ArrowRight') { go(1); e.preventDefault() } else if (e.key === 'ArrowLeft') { go(-1); e.preventDefault() } }
+    const onScroll = () => check()
     check()
-    el.addEventListener('scroll', check, { passive: true })
-    el.addEventListener('wheel', wheel, { passive: false })
+    const t1 = setTimeout(check, 250), t2 = setTimeout(check, 1200)
+    wrapEl.addEventListener('scroll', onScroll, { passive: true, capture: true })
+    wrapEl.addEventListener('wheel', wheel, { passive: false })
+    wrapEl.addEventListener('keydown', key)
     const ro = typeof ResizeObserver === 'function' ? new ResizeObserver(check) : null
-    if (ro) ro.observe(el)
-    el.querySelectorAll('img').forEach(img => img.addEventListener('load', check))
-    return () => { el.removeEventListener('scroll', check); el.removeEventListener('wheel', wheel); ro && ro.disconnect() }
+    if (ro) { ro.observe(wrapEl); const r0 = row(); if (r0) ro.observe(r0) }
+    wrapEl.querySelectorAll('img').forEach(img => img.addEventListener('load', check))
+    return () => { wrapEl.removeEventListener('scroll', onScroll, { capture: true }); wrapEl.removeEventListener('wheel', wheel); wrapEl.removeEventListener('keydown', key); ro && ro.disconnect(); clearTimeout(t1); clearTimeout(t2) }
   }, [n])
-  return h('div', { className: 'sb-row-wrap' + edge },
-    h('div', { ref, className: 'sb-row sb-row-' + cols, tabIndex: 0 }, children))
+  const counter = pos.first === pos.last ? pos.first + ' / ' + n : pos.first + ' bis ' + pos.last + ' von ' + n
+  return h('div', { ref: wrap, className: 'sb-row-wrap' + edge + (pos.over ? ' sb-row-overflow' : '') },
+    pos.over ? h('div', { className: 'sb-row-count', 'aria-live': 'polite' }, counter) : null,
+    h('div', { className: 'sb-row-stage' },
+    h('div', { ref, className: 'sb-row sb-row-' + cols, tabIndex: 0 }, children),
+    pos.over ? h('button', { type: 'button', className: 'sb-arrow sb-arrow-prev', 'aria-label': 'Zurück', onClick: () => go(-1) },
+      h('svg', { viewBox: '0 0 24 24', width: 18, height: 18, 'aria-hidden': true }, h('path', { d: 'M15 5l-7 7 7 7', fill: 'none', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round' }))) : null,
+    pos.over ? h('button', { type: 'button', className: 'sb-arrow sb-arrow-next', 'aria-label': 'Weiter', onClick: () => go(1) },
+      h('svg', { viewBox: '0 0 24 24', width: 18, height: 18, 'aria-hidden': true }, h('path', { d: 'M9 5l7 7-7 7', fill: 'none', stroke: 'currentColor', strokeWidth: 2.2, strokeLinecap: 'round', strokeLinejoin: 'round' }))) : null,
+    ),
+    pos.over && n <= 12 ? h('div', { className: 'sb-dots', 'aria-hidden': true }, items.map((_, i) => h('span', { key: i, className: 'sb-dot' + (i + 1 === pos.first ? ' sb-dot-on' : '') }))) : null)
 }
 
 function Profile({ b }) {

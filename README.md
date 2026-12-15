@@ -38,4 +38,5 @@ The Harbor MCP server publishes real input schemas for its tools (seller_sub, li
 ## Scrolling rows and phones
 
 - Images, tiles, KPI cards and profile stats sit in one row. When there are more cards than fit (3 for images and tiles, 4 for KPIs), the row scrolls sideways in place with snap per card, a thin scrollbar and an edge fade. A vertical wheel over a row still scrolls the board.
+- Scrollable rows show that they scroll: the next card peeks in (about 2.6 cards for images and tiles, 3.5 for KPIs on desktop), round prev and next arrows sit at the row edges (hidden at the start and end), a counter such as "1 bis 3 von 5" sits at the right above the row, and the edge fade is stronger. Shift plus wheel, a sideways trackpad swipe and the arrow keys also move a row.
 - On phones (board up to 440px wide) image and tile rows show one card plus a peek of the next, KPI rows show two, the profile header stacks the avatar above the name, list values move under the text, and tables scroll sideways inside their card.
