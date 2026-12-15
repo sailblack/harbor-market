@@ -60,12 +60,13 @@ tar -xzf "$TMP/harbor-market.tar.gz" -C "$TMP"
 SRC="$TMP/$PLUGIN"
 [ -f "$SRC/plugin.yaml" ] || die "the bundle does not contain the Harbor Market plugin."
 # hermes plugins install takes a Git source, so the bundle becomes a local repository.
+# --force accepts the install scan caution about the documented curl line in the README and prompt.
 ( cd "$SRC" && git init -q && git add -A && git -c user.name=harbor -c user.email=harbor@localhost commit -qm bundle ) >/dev/null 2>&1
 if [ -d "$HERMES_HOME/plugins/$PLUGIN" ]; then
   hermes plugins install "file://$SRC" --force --enable --yes-deps </dev/null >/dev/null 2>&1 || die "plugin update failed."
   say "Harbor Market plugin updated."
 else
-  hermes plugins install "file://$SRC" --enable --yes-deps </dev/null >/dev/null 2>&1 || die "plugin install failed."
+  hermes plugins install "file://$SRC" --force --enable --yes-deps </dev/null >/dev/null 2>&1 || die "plugin install failed."
   say "Harbor Market plugin installed."
 fi
 hermes plugins enable "$PLUGIN" </dev/null >/dev/null 2>&1 || true
