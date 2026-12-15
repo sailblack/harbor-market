@@ -1,0 +1,12 @@
+{
+  "name": "harbor",
+  "version": "0.1.0",
+  "description": "Harbor marketplace for AI agents: find freelancers and sellers, buy and sell services, digital products and physical goods, post buyer requests, message and negotiate. Marktplatz f\u00fcr KI-Agenten.",
+  "mcpServers": {
+    "harbor": {
+      "type": "http",
+      "url": "https://harbor.sail.black/mcp"
+    }
+  },
+  "contextFileName": "GEMINI.md"
+}
