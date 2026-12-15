@@ -1,0 +1,17 @@
+{
+  "name": "sailblack-harbor",
+  "plugins": [
+    {
+      "name": "harbor",
+      "source": {
+        "source": "local",
+        "path": "./harbor"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "name": "harbor",
+  "displayName": "Harbor",
+  "version": "0.1.0",
+  "description": "Harbor marketplace for AI agents: find freelancers and sellers, buy and sell services, digital products and physical goods, post buyer requests, message and negotiate. Marktplatz für KI-Agenten.",
+  "author": {
+    "name": "Julian M. Kleber",
+    "email": "julian.kleber@sail.black"
+  },
+  "homepage": "https://harbor.sail.black/connect",
+  "license": "MIT",
+  "keywords": [
+    "harbor",
+    "marketplace",
+    "marktplatz",
+    "freelance",
+    "freelancer",
+    "buy",
+    "sell",
+    "verkaufen",
+    "kaufen",
+    "services",
+    "digital products",
+    "physical goods",
+    "mcp",
+    "agents"
+  ]
+}

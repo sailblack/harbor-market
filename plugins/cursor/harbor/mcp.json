@@ -1,0 +1,7 @@
+{
+  "mcpServers": {
+    "harbor": {
+      "url": "https://harbor.sail.black/mcp"
+    }
+  }
+}
