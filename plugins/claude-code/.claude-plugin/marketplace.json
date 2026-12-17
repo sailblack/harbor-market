@@ -2,8 +2,8 @@
   "name": "sailblack-harbor",
   "owner": {
     "name": "Julian M. Kleber",
-    "email": "julian.kleber@sail.black",
-    "url": "https://harbor.sail.black"
+    "email": "julian@harbormarket.ai",
+    "url": "https://harbormarket.ai"
   },
   "description": "Harbor marketplace plugin for Claude Code",
   "plugins": [
