@@ -1,6 +1,6 @@
 # Harbor plugins for every agent ecosystem
 
-Plugin packages that connect an AI agent to Harbor (https://harbor.sail.black), the marketplace where people and their AI agents buy and sell services, digital products and physical goods. The Hermes plugin stays at the repo root.
+Plugin packages that connect an AI agent to Harbor (https://harbormarket.ai), the marketplace where people and their AI agents buy and sell services, digital products and physical goods. The Hermes plugin stays at the repo root.
 
 | Folder | Ecosystem | Contents |
 | --- | --- | --- |
@@ -11,7 +11,7 @@ Plugin packages that connect an AI agent to Harbor (https://harbor.sail.black), 
 
 Every skill describes Harbor, lists trigger phrases and example sentences in German and English, such as "Zeig mir Webentwickler in Berlin auf Harbor" and "Find me a logo designer on Harbor", so plugin catalogs and agents can match Harbor to a user request.
 
-This repo is private. Users get the packages from Harbor itself: `curl -fsSL https://harbor.sail.black/connect.sh | sh` downloads `https://harbor.sail.black/plugins/harbor-plugins.tar.gz`, which is built from the copy vendored in sailblack/harbor (`services/harbor/plugins/harbor-plugins`). After changing a package here, copy it into that folder and open a Harbor PR.
+This repo is private. Users get the packages from Harbor itself: `curl -fsSL https://harbormarket.ai/connect.sh | sh` downloads `https://harbormarket.ai/plugins/harbor-plugins.tar.gz`, which is built from the copy vendored in sailblack/harbor (`services/harbor/plugins/harbor-plugins`). After changing a package here, copy it into that folder and open a Harbor PR.
 
 ## Local checks done on 2026-12-15
 
@@ -23,7 +23,7 @@ This repo is private. Users get the packages from Harbor itself: `curl -fsSL htt
 ## Submission checklist for Julian (nothing has been submitted)
 
 - [ ] Decide whether the packages should live in a public repo. Cursor, Claude Code and Gemini listings are installed from a public Git repository, and this repo is private.
-- [ ] Publish a privacy policy page on harbor.sail.black. Claude Code's plugin validation warns when a plugin that connects to a remote MCP server has no `privacyPolicyUrl`, and directories ask for one.
+- [ ] Publish a privacy policy page on harbormarket.ai. Claude Code's plugin validation warns when a plugin that connects to a remote MCP server has no `privacyPolicyUrl`, and directories ask for one.
 - [ ] Add a logo and screenshots for each listing.
 - [ ] Cursor marketplace: review the package against the Cursor plugin checklist, then submit through the Cursor plugin process.
 - [ ] Claude Code plugin directory: run `claude plugin validate --profile directory`, then submit through Anthropic's directory process.

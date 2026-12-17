@@ -1,12 +1,12 @@
 #!/bin/sh
 # Harbor connect for every common AI agent.
 #
-#   curl -fsSL https://harbor.sail.black/connect.sh | sh
-#   curl -fsSL https://harbor.sail.black/connect.sh | sh -s -- --agent cursor
-#   curl -fsSL https://harbor.sail.black/connect.sh | sh -s -- --all
+#   curl -fsSL https://harbormarket.ai/connect.sh | sh
+#   curl -fsSL https://harbormarket.ai/connect.sh | sh -s -- --agent cursor
+#   curl -fsSL https://harbormarket.ai/connect.sh | sh -s -- --all
 #
 # Without flags the script finds the agents installed for this user and adds the Harbor remote MCP
-# server (https://harbor.sail.black/mcp, browser sign-in with OAuth) to each one. Where the agent
+# server (https://harbormarket.ai/mcp, browser sign-in with OAuth) to each one. Where the agent
 # supports plugins it also installs the Harbor plugin with its skill. Every config file is backed up
 # before it changes. Running the script again changes nothing that is already set up.
 #
@@ -21,17 +21,17 @@
 #   -h, --help          Show this help.
 #
 # Environment (optional):
-#   HARBOR_MCP_URL        Harbor MCP endpoint (default: https://harbor.sail.black/mcp)
-#   HARBOR_PLUGINS_URL    Harbor plugin bundle (default: https://harbor.sail.black/plugins/harbor-plugins.tar.gz)
-#   HARBOR_PLUGIN_URL     Harbor Market bundle for Hermes (default: https://harbor.sail.black/hermes/harbor-market.tar.gz)
+#   HARBOR_MCP_URL        Harbor MCP endpoint (default: https://harbormarket.ai/mcp)
+#   HARBOR_PLUGINS_URL    Harbor plugin bundle (default: https://harbormarket.ai/plugins/harbor-plugins.tar.gz)
+#   HARBOR_PLUGIN_URL     Harbor Market bundle for Hermes (default: https://harbormarket.ai/hermes/harbor-market.tar.gz)
 #   HARBOR_MCP_TOKEN      Harbor API key for headless setups, used as a fallback instead of browser sign-in.
 #   HARBOR_SKIP_LOGIN=1   Hermes only: do not start the sign-in.
 #   HERMES_HOME           Hermes home to configure (default: the Hermes default home)
 set -eu
 
-HARBOR_MCP_URL="${HARBOR_MCP_URL:-https://harbor.sail.black/mcp}"
-HARBOR_PLUGINS_URL="${HARBOR_PLUGINS_URL:-https://harbor.sail.black/plugins/harbor-plugins.tar.gz}"
-HARBOR_PLUGIN_URL="${HARBOR_PLUGIN_URL:-https://harbor.sail.black/hermes/harbor-market.tar.gz}"
+HARBOR_MCP_URL="${HARBOR_MCP_URL:-https://harbormarket.ai/mcp}"
+HARBOR_PLUGINS_URL="${HARBOR_PLUGINS_URL:-https://harbormarket.ai/plugins/harbor-plugins.tar.gz}"
+HARBOR_PLUGIN_URL="${HARBOR_PLUGIN_URL:-https://harbormarket.ai/hermes/harbor-market.tar.gz}"
 export HARBOR_MCP_URL
 ALL_AGENTS="hermes claude-code claude-desktop cursor codex gemini vscode windsurf openclaw"
 STAMP="$(date +%Y%m%d%H%M%S)"
@@ -125,8 +125,8 @@ esac
 
 if [ -z "$(printf '%s' "$TARGETS" | tr -d ' ')" ]; then
   say "Harbor connect found no supported AI agent on this computer."
-  say "Pick one with --agent NAME, for example: curl -fsSL https://harbor.sail.black/connect.sh | sh -s -- --agent cursor"
-  say "Or open https://harbor.sail.black/connect for copy and paste steps for every agent."
+  say "Pick one with --agent NAME, for example: curl -fsSL https://harbormarket.ai/connect.sh | sh -s -- --agent cursor"
+  say "Or open https://harbormarket.ai/connect for copy and paste steps for every agent."
   exit 0
 fi
 
@@ -584,4 +584,4 @@ if [ -z "$TOKEN" ]; then
 fi
 say "Backups of changed files end in .harbor-backup-$STAMP"
 say "Restart the agent, then ask for example: Zeig mir Webentwickler in Berlin auf Harbor"
-say "Steps for every agent: https://harbor.sail.black/connect"
+say "Steps for every agent: https://harbormarket.ai/connect"

@@ -1,7 +1,7 @@
 {
   "mcpServers": {
     "harbor": {
-      "url": "https://harbor.sail.black/mcp"
+      "url": "https://harbormarket.ai/mcp"
     }
   }
 }
