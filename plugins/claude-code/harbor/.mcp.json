@@ -1,6 +1,6 @@
 {
   "harbor": {
     "type": "http",
-    "url": "https://harbor.sail.black/mcp"
+    "url": "https://harbormarket.ai/mcp"
   }
 }
