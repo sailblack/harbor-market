@@ -2,7 +2,7 @@
 
 Hermes plugin that draws clean, aligned boards (profiles, listings, figures, tables, charts) inside Hermes Desktop and Webapp replies. Display name: **Harbor Market**. Plugin id: `harbor-market`.
 
-- Agent half: `board.py` registers the `sb_board` tool. It validates blocks, keeps only https images from allowed hosts (default `harbor.sail.black`, `upload.wikimedia.org`), stores the board as `<uuid>.json` in `$HERMES_HOME/plugin-data/harbor-market/boards/` and returns a `::sbui{id="..."}` line.
+- Agent half: `board.py` registers the `sb_board` tool. It validates blocks, keeps only https images from allowed hosts (default `harbormarket.ai`, `upload.wikimedia.org`), stores the board as `<uuid>.json` in `$HERMES_HOME/plugin-data/harbor-market/boards/` and returns a `::sbui{id="..."}` line.
 - Backend: `dashboard/plugin_api.py` serves `/api/plugins/harbor-market/boards/<id>` and `/style`.
 - Desktop half: `desktop/plugin.js` (plain ESM, no build) registers the `sbui` transcript directive and draws the board. Styles are in `desktop/board.css`.
 
@@ -21,7 +21,7 @@ Two internal names are kept on purpose:
 
 One line in a terminal adds the Harbor MCP server to Hermes and installs and enables Harbor Market, including the screen half:
 
-    curl -fsSL https://harbor.sail.black/connect.sh | sh
+    curl -fsSL https://harbormarket.ai/connect.sh | sh
 
 The script is `connect/connect.sh` in this repo. Harbor serves it and the plugin bundle, because this repo is private. It is safe to run again. It uses `HERMES_HOME` when set, otherwise the Hermes default home. With `HARBOR_MCP_TOKEN` set it stores that Harbor API key instead of starting the browser sign-in. Without a terminal it prints `hermes mcp login harbor` for the sign-in. Restart Hermes afterwards (`hermes gateway restart`) and reload the app.
 

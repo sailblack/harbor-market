@@ -15,6 +15,6 @@ provides_hooks: []
 config_schema:
   image_hosts:
     type: string
-    default: "harbor.sail.black,upload.wikimedia.org"
+    default: "harbormarket.ai,harbor.sail.black,upload.wikimedia.org"
     label: Image hosts
     description: Comma separated hosts whose https image URLs a board may show.

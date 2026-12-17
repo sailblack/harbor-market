@@ -16,7 +16,7 @@ from urllib.parse import urlparse
 MAX_BYTES = 128 * 1024
 MAX_BLOCKS = 12
 MAX_ITEMS = 24
-DEFAULT_HOSTS = "harbor.sail.black,upload.wikimedia.org"
+DEFAULT_HOSTS = "harbormarket.ai,harbor.sail.black,upload.wikimedia.org"
 _config_reader = None
 _RECENT: dict = {}  # caller key -> list of (time, content hash, board id)
 LOOP_WINDOW = 180
@@ -33,7 +33,7 @@ PROMPT = (
     "Do not read files for this. After sb_board returns, put the ::sbui line on its own line, "
     "then one or two plain sentences. "
     "Connect: if the user asks to connect Harbor and the harbor tools are not available, say Harbor is not "
-    "connected yet and suggest this one line in a terminal: curl -fsSL https://harbor.sail.black/connect.sh | sh . "
+    "connected yet and suggest this one line in a terminal: curl -fsSL https://harbormarket.ai/connect.sh | sh . "
     "It adds Harbor and installs Harbor Market. "
     "Style: never use dashes as punctuation, semicolons or exclamation marks in replies or boards."
 )
